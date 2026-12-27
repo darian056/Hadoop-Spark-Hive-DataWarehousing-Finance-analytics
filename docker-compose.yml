@@ -1,0 +1,22 @@
+services:
+  spark:
+    build: .
+    container_name: finance-analytics
+
+    ports:
+      - "127.0.0.1:4040:4040"
+      - "127.0.0.1:8501:8501"
+
+    volumes:
+      - ./data:/app/data
+      - ./scripts:/app/scripts
+      - ./warehouse:/app/warehouse
+
+    environment:
+      SPARK_LOCAL_IP: "0.0.0.0"
+      PYSPARK_PYTHON: "python3"
+
+    working_dir: /app
+
+    stdin_open: true
+    tty: true
