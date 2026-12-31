@@ -59,7 +59,7 @@ spark.sql("""
         unit,
         Obs_date,
         Obs_value,
-        moving_average_4,
+        moving_average,
         moving_average_13
     FROM finance.observations
     ORDER BY series_key, Obs_date
